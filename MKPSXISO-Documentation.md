@@ -8,7 +8,7 @@ This guide documents how to build PlayStation CD images with `mkpsxiso`, includi
 - Ordering (`order`) behavior.
 - Common errors and validation rules.
 
-## 1. What `mkpsxiso` Does
+## 1. 🛠️ What `mkpsxiso` Does
 
 `mkpsxiso` builds PS1-style disc images from an XML project file:
 
@@ -19,7 +19,7 @@ This guide documents how to build PlayStation CD images with `mkpsxiso`, includi
 
 Related tool: `dumpsxiso` can extract a disc and generate a compatible XML to rebuild it.
 
-## 2. Quick Start
+## 2. ⚡ Quick Start
 
 1. Create an XML file (see examples below).
 2. Put source files where the XML expects them.
@@ -31,7 +31,7 @@ mkpsxiso project.xml
 
 If `image_name` is not set in XML, output defaults to `<xml-stem>.bin` (IE: the XML name which in this example would be 'project').
 
-## 3. Command-Line Reference
+## 3. ⌨️ Command-Line Reference
 
 Usage:
 
@@ -76,7 +76,7 @@ Notes:
 - If XML has multiple `<iso_project>` entries, `-o`, `-c`, and `-L` are rejected.
 - Only one XML input file is accepted per command.
 
-## 4. XML Project Structure
+## 4. 🧾 XML Project Structure
 
 Top-level element:
 
@@ -130,7 +130,7 @@ Audio-track child:
 - `<pregap duration="MM:SS:FF"/>` (optional)
   - Default pregap is 2 seconds (150 sectors).
 
-## 5. Data Track Children
+## 5. 💾 Data Track Children
 
 Inside the data track:
 
@@ -189,7 +189,7 @@ Applies default per-entry attributes to descendants unless overridden:
 
 Defaults are inherited down directory recursion.
 
-## 6. `<directory_tree>` Entries
+## 6. 🌳 `<directory_tree>` Entries
 
 Supported child elements:
 
@@ -261,7 +261,7 @@ Invisible filler sectors (not listed in directory records):
 
 Use to preserve original disc layout and alignment gaps.
 
-## 7. File Ordering and LBA Behavior
+## 7. 🧩 File Ordering and 📍 LBA Behavior
 
 Two different concepts:
 
@@ -281,7 +281,7 @@ LBA:
 - `offs` can force starting LBA for an entry.
 - `dummy` entries consume sectors and affect following LBAs.
 
-## 8. Audio and DA Files
+## 8. 🎵 Audio and 🔗 DA Files
 
 ### 8.1 Audio tracks (`<track type="audio">`)
 
@@ -307,7 +307,7 @@ Recommendation:
 
 - Place DA files near the end of `<directory_tree>` to avoid layout surprises.
 
-## 9. Minimal XML Example (Data-only)
+## 9. 🧪 Minimal XML Example (Data-only)
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -331,7 +331,7 @@ Build:
 mkpsxiso project.xml
 ```
 
-## 10. Mixed-Mode Example (Data + Audio + DA file)
+## 10. 💿 Mixed-Mode Example (Data + Audio + DA file)
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -357,7 +357,7 @@ Build with overrides:
 mkpsxiso -o OUT.BIN -c OUT.CUE -lba OUT_LBA.txt project.xml
 ```
 
-## 11. Useful Workflows
+## 11. 🔁 Useful Workflows
 
 ### 11.1 Rebuild legacy XML format only
 
@@ -377,7 +377,7 @@ mkpsxiso -noisogen -lba layout.txt -lbahead layout.h project.xml
 mkpsxiso -q -w project.xml
 ```
 
-## 12. Common Errors and Fixes
+## 12. 🧯 Common Errors and Fixes
 
 - `Only the first track can be set as a data track`
   - Ensure exactly one `type="data"` and it is first.
@@ -394,14 +394,14 @@ mkpsxiso -q -w project.xml
 - `Directory hierarchy depth exceeds 8 levels`
   - Flatten directory structure.
 
-## 13. Practical Recommendations
+## 13. ✅ Practical Recommendations
 
 - Keep XML paths explicit and consistent; avoid relying on implicit defaults in large projects.
 - Use `-lba` on every release build and diff outputs to detect unintended layout changes.
 - For reverse-engineering rebuilds, start from `dumpsxiso` output and change incrementally.
 - Test generated images on target emulators/hardware, especially with deep or unusual directory trees.
 
-## 14. Attribute Summary
+## 14. 🧾 Attribute Summary
 
 ### 14.1 Global / project
 
