@@ -166,12 +166,12 @@ Defaults:
 
 ### 5.2 `<license>`
 
-```xml
-<license file="licensea.dat"/>
-```
+`<license file="licensea.dat"/>`
 
-- `file` is optional overall, but if present it must exist.
-- Expected Sony license sector file size is 37632 bytes (16 sectors x 2352 bytes). Other sizes warn.
+- `file` is optional overall but if present it must exist.
+- The expected Sony license sector file size is **28,032 bytes** (12 sectors × 2,336 bytes, Mode 2 Form 2 user-data payload — sectors 12-15 of the 16-sector license region are generated internally). Other sizes will generate a warning.
+- **Warning is size-only — there is no content check.** A wrong-format file at the correct size passes silently; a file smaller than 28,032 bytes is silently skipped (no license written, disc won't boot or may have a missing TMD (PlayStation logo)), while a file larger than 28,032 has its first 28,032 bytes written verbatim (misaligned if the format is wrong).
+- Legacy Psy-Q/CDGEN `LICENSEA.DAT` and `LICENSEE.DAT` were distributed as 28,224 bytes (12 × 2,352 raw sectors); truncate to the first 28,032 bytes to convert. `LICENSEJ.DAT` from the 1994 Psy-Q release is already 28,032 bytes or better yet just use the Japanese license (LICENSEJ.DAT) since this is the correct size and will work on (almost) all PlayStation consoles (this is usually the standard for homebrew titles).
 - `-L` overrides XML.
 
 ### 5.3 `<default_attributes>`
